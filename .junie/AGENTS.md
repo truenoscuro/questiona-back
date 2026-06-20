@@ -59,10 +59,10 @@ Este archivo contiene las directrices de desarrollo para el proyecto Questiona. 
 16. **Idioma**:
     - Código (nombres de variables, clases, métodos, etc.): **Siempre en inglés**.
     - JavaDoc/Comentarios: **Siempre en español**.
-17. **Dependencias Cíclicas**:
+17. **Dependencias Cíclicas y Llamadas entre Servicios**:
     - Está prohibido crear dependencias cíclicas entre componentes.
     - Si existe una dependencia cíclica entre configuraciones o beans, se debe extraer el elemento común a una clase de configuración independiente (ej. `PasswordConfig`).
-    - Los servicios de infraestructura, seguridad o filtros (ej. `AuthService`, `JwtFilter`, `UserDetailsService`) deben llamar **SIEMPRE** directamente al `Repository` para obtener datos de la base de datos. Nunca deben llamar a otros servicios de base de datos (`Service`) para evitar ciclos de dependencia.
+    - **En general, los servicios de base de datos no deben llamarse entre sí**. Para obtener datos de otra entidad, se debe llamar directamente al `Repository` correspondiente. Esto aplica tanto a servicios de infraestructura/seguridad (`AuthService`, `JwtFilter`, `UserDetailsService`) como a servicios de funcionalidad (features).
 
 ## Estructura de Directorios Recomendada
 - `src/main/kotlin/es/tresdigits/questiona/back/`
