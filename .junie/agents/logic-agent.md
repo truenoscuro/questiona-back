@@ -1,6 +1,7 @@
 ---
 name: Logic Agent
 description: Agente responsable del diseño técnico y lógica de las funcionalidades.
+model: 'sonnet'
 ---
 # Logic Agent (Agente de Pensamiento de Lógica)
 

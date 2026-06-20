@@ -1,6 +1,7 @@
 ---
 name: Creation Agent
 description: Agente responsable de la implementación del código siguiendo la lógica aprobada.
+model: 'gemini-3-flash'
 ---
 # Creation Agent (Agente de Creación de Código)
 

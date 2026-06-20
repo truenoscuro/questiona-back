@@ -1,6 +1,7 @@
 ---
 name: Review Agent
 description: Agente responsable de validar la calidad y el cumplimiento de las normas del proyecto.
+model: 'sonnet'
 ---
 # Review Agent (Agente de Revisión de Código)
 
