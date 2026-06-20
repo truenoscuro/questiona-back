@@ -6,4 +6,10 @@ import org.springframework.boot.runApplication
 @SpringBootApplication
 class QuestionaBackApplication
 
-fun main(args: Array<String>) = runApplication<QuestionaBackApplication>(*args)
+
+
+
+fun main(args: Array<String>) {
+    runApplication<QuestionaBackApplication>(*args)
+}
+

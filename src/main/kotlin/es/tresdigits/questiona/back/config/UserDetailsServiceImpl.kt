@@ -1,6 +1,6 @@
 package es.tresdigits.questiona.back.config
 
-import es.tresdigits.questiona.back.user.UserService
+import es.tresdigits.questiona.back.feature.user.UserRepository
 import org.springframework.security.core.authority.SimpleGrantedAuthority
 import org.springframework.security.core.userdetails.User
 import org.springframework.security.core.userdetails.UserDetails
@@ -13,11 +13,11 @@ import org.springframework.stereotype.Service
  */
 @Service
 class UserDetailsServiceImpl(
-    private val userService: UserService
+    private val userRepository: UserRepository
 ) : UserDetailsService {
 
     override fun loadUserByUsername(username: String): UserDetails {
-        val user = userService.findByEmail(username)
+        val user = userRepository.findByEmail(username)
             .orElseThrow { UsernameNotFoundException("User not found with email: $username") }
 
         val authorities = user.role?.permissions?.map { SimpleGrantedAuthority(it.name) } ?: emptyList()

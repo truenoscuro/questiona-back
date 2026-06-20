@@ -23,7 +23,8 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableMethodSecurity
 class SecurityConfig(
     private val jwtFilter: JwtFilter,
-    private val userDetailsService: UserDetailsServiceImpl
+    private val userDetailsService: UserDetailsServiceImpl,
+    private val passwordEncoder: PasswordEncoder
 ) {
 
     @Bean
@@ -39,11 +40,8 @@ class SecurityConfig(
         .build()
 
     @Bean
-    fun passwordEncoder(): PasswordEncoder = BCryptPasswordEncoder()
-
-    @Bean
     fun authenticationProvider(): AuthenticationProvider = DaoAuthenticationProvider(userDetailsService).apply {
-        setPasswordEncoder(passwordEncoder())
+        setPasswordEncoder(passwordEncoder)
     }
 
     @Bean

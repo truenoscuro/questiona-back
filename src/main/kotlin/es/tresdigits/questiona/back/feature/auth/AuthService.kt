@@ -1,4 +1,4 @@
-package es.tresdigits.questiona.back.auth
+package es.tresdigits.questiona.back.feature.auth
 
 /**
  * Interfaz de servicio para la autenticación.

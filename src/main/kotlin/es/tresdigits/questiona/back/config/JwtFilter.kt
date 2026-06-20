@@ -1,6 +1,6 @@
 package es.tresdigits.questiona.back.config
 
-import es.tresdigits.questiona.back.user.UserService
+import es.tresdigits.questiona.back.feature.user.UserRepository
 import jakarta.servlet.FilterChain
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse
@@ -17,7 +17,7 @@ import org.springframework.web.filter.OncePerRequestFilter
 @Component
 class JwtFilter(
     private val jwtService: JwtService,
-    private val userService: UserService
+    private val userRepository: UserRepository
 ) : OncePerRequestFilter() {
 
     override fun doFilterInternal(
@@ -35,7 +35,7 @@ class JwtFilter(
         val email = jwtService.getEmail(jwt)
 
         if (SecurityContextHolder.getContext().authentication == null) {
-            val user = userService.findByEmail(email).orElse(null)
+            val user = userRepository.findByEmail(email).orElse(null)
             if (user != null && jwtService.isTokenValid(jwt)) {
                 val authorities = user.role?.permissions?.map { SimpleGrantedAuthority(it.name) } ?: emptyList()
                 val authToken = UsernamePasswordAuthenticationToken(user.email, null, authorities)

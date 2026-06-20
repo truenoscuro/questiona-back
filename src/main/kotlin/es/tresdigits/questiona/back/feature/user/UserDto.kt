@@ -1,4 +1,4 @@
-package es.tresdigits.questiona.back.user
+package es.tresdigits.questiona.back.feature.user
 
 import es.tresdigits.questiona.back.common.BaseDto
 

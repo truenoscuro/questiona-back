@@ -1,4 +1,4 @@
-package es.tresdigits.questiona.back.auth
+package es.tresdigits.questiona.back.feature.auth
 
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody

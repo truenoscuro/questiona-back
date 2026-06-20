@@ -6,12 +6,13 @@ Este archivo contiene las directrices de desarrollo para el proyecto Questiona. 
 ## Reglas de Desarrollo
 1. **Kotlin MVC**: Se trabaja en Kotlin utilizando el patrón MVC (Model-View-Controller). **No** se deben utilizar corrutinas.
 2. **Singularidad**: Todas las carpetas y clases (excepto las de propiedades) deben nombrarse en singular.
-3. **Metodología de Features**: Se utiliza una organización por funcionalidades (features). Cada carpeta de feature debe contener su propio:
+3. **Metodología de Features**: Se utiliza una organización por funcionalidades (features). Cada carpeta de feature debe estar dentro de la carpeta `feature/` y debe contener su propio:
    - Controller
    - Service
    - Entity
    - Repository
    - DTO
+   - Mapper (si aplica)
 4. **Ficheros Separados**: Cada clase, interfaz o componente debe estar en su propio fichero independiente, incluso si solo contiene una línea de código.
 5. **Mappers y DTOs**: 
    - Está prohibido trabajar directamente con Entidades fuera de la capa de persistencia/servicio interno.
@@ -63,10 +64,11 @@ Este archivo contiene las directrices de desarrollo para el proyecto Questiona. 
 - `src/main/kotlin/es/tresdigits/questiona/back/`
   - `common/`: Clases y utilidades comunes.
   - `config/`: Configuraciones del framework.
-  - `feature/`: (Reemplazar 'feature' por el nombre de la funcionalidad)
-    - `FeatureController.kt`
-    - `FeatureService.kt`
-    - `FeatureEntity.kt`
-    - `FeatureRepository.kt`
-    - `FeatureDto.kt`
-    - `FeatureMapper.kt`
+  - `feature/`: Directorio raíz de funcionalidades.
+    - `nombre_feature/`: Carpeta específica por funcionalidad.
+      - `FeatureController.kt`
+      - `FeatureService.kt`
+      - `FeatureEntity.kt`
+      - `FeatureRepository.kt`
+      - `FeatureDto.kt`
+      - `FeatureMapper.kt`
