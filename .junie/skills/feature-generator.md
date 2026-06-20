@@ -1,11 +1,17 @@
+---
+name: Feature Generator
+description: Guía para la creación de nuevas funcionalidades siguiendo el patrón Kotlin MVC.
+---
 # Skill: Kotlin MVC Feature Generator
 
 Esta skill ayuda a generar una nueva funcionalidad (feature) siguiendo las reglas de desarrollo del proyecto Questiona.
 
 ## Cuándo usar esta skill
-Cuando necesites crear una nueva entidad de negocio con su correspondiente API REST y lógica de servicio.
+Cuando necesites crear una nueva entidad de negocio con su correspondiente API REST y lógica de servicio. Esta skill debe ejecutarse bajo el flujo definido en `workflow-agents.md`.
 
 ## Reglas Aplicables
+- Uso obligatorio de ramas `feature/nombre_feature`.
+- Flujo de subagentes (Lógica -> Creación -> Revisión).
 - Carpetas y clases en singular.
 - Organización por carpetas de feature.
 - Un fichero por clase.

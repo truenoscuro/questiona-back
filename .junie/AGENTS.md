@@ -47,7 +47,15 @@ Este archivo contiene las directrices de desarrollo para el proyecto Questiona. 
     - Solo realizar tests de servicios clave.
     - No realizar tests de funcionalidades básicas de base de datos (guardar, eliminar) si no son críticas.
 14. **Funciones Inline**: Todas las funciones de una sola línea (inline) deben utilizar la sintaxis de igualdad (`=`) en lugar de bloques con llaves `{}`.
-15. **Idioma**:
+16. **Metodología de Trabajo y Git**:
+   - Siempre que se solicite una nueva funcionalidad (feature), se debe crear una rama Git con el formato `feature/nombre_feature`.
+   - Al finalizar, todos los cambios realizados deben añadirse al commit.
+   - El proceso de desarrollo se divide en tres fases/agentes internos:
+     1. **Lógica**: Definir cómo se implementará la funcionalidad.
+     2. **Creación**: Implementar el código basado en la lógica.
+     3. **Revisión**: Validar que el código cumple con todas las reglas.
+   - Es obligatorio consultar al usuario antes de proceder a la creación del código si la lógica propuesta es correcta.
+17. **Idioma**:
     - Código (nombres de variables, clases, métodos, etc.): **Siempre en inglés**.
     - JavaDoc/Comentarios: **Siempre en español**.
 
